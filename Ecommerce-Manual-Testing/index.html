@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShopEase | E-Commerce Demo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#">ShopEase</a>
+    <nav><a href="#products">Products</a><a href="#account">Account</a></nav>
+    <button id="cartToggle" class="cart-button">Cart (<span id="cartCount">0</span>)</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div><p class="eyebrow">MANUAL TESTING PRACTICE STORE</p>
+        <h1>Find something<br><span>you’ll love.</span></h1>
+        <p>A sample shopping website for practicing functional, UI and regression testing.</p>
+        <a class="primary-link" href="#products">Explore products</a>
+      </div>
+      <div class="hero-card"><span>DEMO STORE</span><strong>Simple shopping.<br>Clear testing.</strong><small>No real payments or orders are processed.</small></div>
+    </section>
+
+    <section id="products" class="section">
+      <div class="section-heading"><div><p class="eyebrow">OUR COLLECTION</p><h2>Featured products</h2></div>
+        <input id="searchInput" type="search" placeholder="Search products..." aria-label="Search products">
+      </div>
+      <div id="productGrid" class="product-grid"></div>
+      <p id="noResults" class="empty hidden">No products found. Try another search.</p>
+    </section>
+
+    <section id="account" class="section account-section">
+      <div><p class="eyebrow">YOUR ACCOUNT</p><h2>Welcome back</h2><p>Create a demo account or sign in to test validation messages.</p></div>
+      <div class="account-card">
+        <div class="tabs"><button class="tab active" data-tab="login">Login</button><button class="tab" data-tab="register">Register</button></div>
+        <form id="loginForm" class="account-form">
+          <label>Email<input id="loginEmail" type="email" placeholder="name@example.com" required></label>
+          <label>Password<input id="loginPassword" type="password" placeholder="At least 6 characters" required minlength="6"></label>
+          <button class="primary-button" type="submit">Login</button>
+          <p id="loginMessage" class="message" aria-live="polite"></p>
+        </form>
+        <form id="registerForm" class="account-form hidden">
+          <label>Full name<input id="registerName" type="text" placeholder="Your name" required minlength="2"></label>
+          <label>Email<input id="registerEmail" type="email" placeholder="name@example.com" required></label>
+          <label>Password<input id="registerPassword" type="password" placeholder="At least 6 characters" required minlength="6"></label>
+          <button class="primary-button" type="submit">Create account</button>
+          <p id="registerMessage" class="message" aria-live="polite"></p>
+        </form>
+        <p class="demo-note">Demo only: account details are stored in this browser, not on a server.</p>
+      </div>
+    </section>
+  </main>
+
+  <div id="cartPanel" class="cart-panel" aria-label="Shopping cart">
+    <div class="cart-header"><h2>Your cart</h2><button id="closeCart" class="icon-button" aria-label="Close cart">×</button></div>
+    <div id="cartItems"></div>
+    <div class="cart-footer"><div class="total-line"><span>Total</span><strong id="cartTotal">₹0.00</strong></div>
+      <button id="checkoutButton" class="primary-button">Proceed to checkout</button>
+      <button id="clearCart" class="secondary-button">Clear cart</button>
+      <p id="cartMessage" class="message" aria-live="polite"></p>
+    </div>
+  </div>
+  <div id="overlay" class="overlay"></div>
+
+  <dialog id="checkoutDialog">
+    <form id="checkoutForm" method="dialog" class="checkout-form">
+      <button type="button" id="closeCheckout" class="dialog-close" aria-label="Close">×</button>
+      <p class="eyebrow">DEMO CHECKOUT</p><h2>Delivery details</h2>
+      <label>Full name<input id="customerName" required minlength="2"></label>
+      <label>Email<input id="customerEmail" type="email" required></label>
+      <label>Address<textarea id="customerAddress" rows="3" required minlength="8"></textarea></label>
+      <button class="primary-button" type="submit">Place demo order</button>
+      <p class="demo-note">This is a practice checkout. No payment is collected.</p>
+    </form>
+  </dialog>
+
+  <footer><p>© 2026 ShopEase Demo Store · Built for manual testing practice</p></footer>
+  <script src="script.js"></script>
+</body>
+</html>
